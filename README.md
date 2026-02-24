@@ -52,20 +52,24 @@ json-generator/
 }
 ```
 
-The generator deliberately creates four archetypes to stress-test any sorting algorithm:
+The generator deliberately creates several archetypes to stress-test any sorting algorithm:
 
 | Archetype | Records | Age | Engagement |
 |---|---|---|---|
-| **Gouden Oude** (Golden Oldies) | 5 | 1–2 years | Very high upvotes (2 000–7 000) |
-| **Controversieel** | 10 | 0–10 days | High upvotes *and* downvotes |
+| **Fresh Post (empty)** | 1 | 0–2 hours | No votes or reactions, high ranking author |
+| **Fresh Post (low)** | 1 | 0–5 hours | Minimal votes/reactions, high ranking author |
+| **Golden oldy** | 5 | 1–2 years | Very high upvotes (2 000–7 000) |
+| **Controversial** | 10 | 0–10 days | High upvotes *and* downvotes |
 | **Slow Burner** | 10 | ~8 months | High upvotes, recently updated |
-| **Nieuwe Fluff** | 75 | Last 24 h | Low engagement |
+| **New Fluff** | 73 | Last 24 h | Low engagement |
 
-### Regenerate the dataset
+### Regenerating the Dataset
+
+You can refresh the posts in the dataset at any time. This is useful for testing your sorting algorithm against a fresh set of randomized data. To regenerate the `dataset.json` file, run the following command from the root of the experiment folder:
 
 ```bash
 node json-generator/json-form-generator.js
 ```
 
-Overwrites `data/dataset.json` with a freshly shuffled set of 100 records.
+> **Note:** This script will overwrite the existing `data/dataset.json`. It generates a mix of archetypes (Golden Oldies, Controversial, Slow Burners, and New Fluff) to help you see how your algorithm handles different types of engagement and recency.
 

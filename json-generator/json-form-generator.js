@@ -71,13 +71,28 @@ const generateData = () => {
         const roll = Math.random();
         item.content = roll < 0.3 ? generateContent('short') : (roll < 0.7 ? generateContent('medium') : generateContent('long'));
 
-        if (i <= 5) { // Gouden Oude
+        if (i == 1) { // Zeer recente post zonder votes
+            item.created_at = now - (HOUR * (Math.random() * 2)); // 0-2 uur oud
+            item.upvotes = 0;
+            item.downvotes = 0;
+            item.reactions = 0;
+            item.ranking_author = Math.floor(Math.random() * 25) + 1;
+        }
+        else if (i == 2) { // Recente post met minimale interactie
+            item.created_at = now - (HOUR * (Math.random() * 5)); // 0-5 uur oud
+            item.upvotes = Math.floor(Math.random() * 5);
+            item.downvotes = Math.floor(Math.random() * 2);
+            item.reactions = Math.floor(Math.random() * 2);
+            item.ranking_author = Math.floor(Math.random() * 2500) + 1000;
+        }
+        else if (i <= 5) { // Golden oldy
             item.created_at = now - (YEAR + (Math.random() * YEAR));
             item.upvotes = Math.floor(Math.random() * 5000) + 2000;
             item.downvotes = Math.floor(Math.random() * 150);
             item.reactions = Math.floor(Math.random() * 500);
             item.ranking_author = Math.floor(Math.random() * 2500) + 1000;
         }
+
         else if (i <= 15) { // Controversieel
             item.created_at = now - (DAY * (Math.random() * 10));
             item.upvotes = Math.floor(Math.random() * 1200) + 800;
