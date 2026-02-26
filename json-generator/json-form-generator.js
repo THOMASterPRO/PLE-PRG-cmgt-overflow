@@ -108,7 +108,7 @@ const generateData = () => {
             item.ranking_author = Math.floor(Math.random() * 600);
         }
         else { // Nieuwe Fluff (Veel lage prioriteit entries)
-            item.created_at = now - (Math.random() * (HOUR * 24));
+            item.created_at = now - (Math.random() * (HOUR * 72));
             item.upvotes = Math.floor(Math.random() * 30);
             item.downvotes = Math.floor(Math.random() * 15);
             item.reactions = Math.floor(Math.random() * 8);
